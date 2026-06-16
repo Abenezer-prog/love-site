@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<link rel="stylesheet" href="sty.css">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#ffd6e7;
+    overflow:hidden;
+    text-align:center;
+}
+
+.container{
+    margin-top:80px;
+}
+
+img{
+    width:250px;
+    border-radius:20px;
+}
+
+h1{
+    color:#ff1493;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+    position:relative;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img src="mc.jpg" alt="photo">
+    <img src="cc.jpg" alt="photo">
+
+    <h1 id="question">Do you love me? ❤️</h1>
+
+    <button id="yes">YES 💕</button>
+    <button id="no">NO</button>
+</div>
+
+<!-- 🎵 ADD MUSIC FILE HERE -->
+<audio id="loveMusic">
+    <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const question = document.getElementById("question");
+const music = document.getElementById("loveMusic");
+
+const messages = [
+    "Are you sure? 😢",
+    "Really sure? 🥺",
+    "Think again 😭",
+    "Please? ❤️",
+    "Last chance 😔",
+    "Are you like sure sure?? 😳"
+];
+
+let count = 0;
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+
+    if(count < messages.length){
+        question.innerText = messages[count];
+        count++;
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+
+    document.body.innerHTML = `
+    <div style="margin-top:150px">
+        <img src="k.jpg" class="flying-photo" style="left:5%;">
+        <img src="h.jpg" class="flying-photo" style="left:25%;">
+        <img src="d.jpg" class="flying-photo" style="left:45%;">
+        <img src="f.jpg" class="flying-photo" style="left:65%;">
+        <img src="c.jpg" class="flying-photo" style="left:85%;">
+    </div>
+
+    <h1 style="color:#ff1493;font-size:50px">
+        YAY!! ❤️🥰💕
+    </h1>
+
+    <h2>I knew it bby! 😍</h2>
+
+    <h3>
+        You make my days brighter just by being in them.<br>
+        Every time I think of you, I can’t help but smile.<br>
+        You are special to me in a way I can’t fully explain.<br>
+        I really care about you more than words can show.<br>
+        I just want you to know you mean a lot to me. ❤️😘😘
+    </h3>
+<h1> FOR SID❤️N</h1>
+    `;
+
+    // 🎵 MUSIC MUST BE OUTSIDE THE HTML STRING
+    setTimeout(() => {
+        music.play();
+    }, 300);
+
+});
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{ heart.remove(); },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
